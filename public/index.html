@@ -1,0 +1,181 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <link rel="preload" as="image" href="screenshots/clouds.webp" />
+    <title>Laxman & Harika · 11 February 2027</title>
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <div class="sky"></div>
+    <div class="sky"></div>
+    <div id="scene"></div>
+    <header>
+      <button id="menu" aria-label="Chapters">☰　L & H</button
+      ><button id="sound">♫　Sound off</button>
+    </header>
+    <nav hidden></nav>
+    <aside></aside>
+    <main>
+      <section id="opening">
+        <div>
+          <small class="eyebrow">The wedding of</small>
+          <h1>Laxman <i>&</i> Harika</h1>
+          <em>Under a sky full of wishes</em
+          ><small>11 February 2027　·　Madurai</small>
+        </div>
+        <footer class="foot"><button id="startTour" disabled aria-label="Start Journey">Start Journey</button><button class="ghost" data-go="1">Explore on your own</button></footer>
+      </section>
+      <section class="top">
+        <small>With the blessings of our elders</small>
+        <h2>Laxman <i>&</i> Harika</h2>
+        <button class="foot" data-go="2">
+          Together with our families, we invite you　↓
+        </button>
+      </section>
+      <section>
+        <em>Two paths meet beneath the tower.<br />One journey begins.</em>
+      </section>
+      <section id="threshold">
+<small>The threshold</small>
+<button id="kolam" aria-label="Decorate the muggu"></button>
+<em>Trace the muggu to ring the bells</em>
+<button id="enterTemple">Enter the temple</button>
+</section>
+      <div id="walk" aria-hidden="true"><div id="passageTitle"><small>Chapter III</small><h2>The Pillar Hall</h2></div><em id="passageLine">Every step, a blessing from those<br>who walked before us.</em></div>
+<section id="hall">
+  <div class="dedication">
+    <small>With our elders’ blessings</small>
+    <h2>The Olai</h2>
+    <em>An invitation written the old way — on palm leaves.</em>
+  </div>
+  <span class="lamplight"></span><span class="lamplight right"></span>
+  <span class="book" aria-hidden="true"></span>
+  <button id="leaf" aria-haspopup="dialog">Read the invitation</button>
+</section>
+      <section id="lineage">
+        <h2>The two families</h2>
+        <div id="families"></div>
+        <p>Drag a scroll downward to unroll it.</p>
+      </section>
+      <section id="story">
+        <div id="album">
+          <h2>Our story</h2>
+          <div id="photos"></div>
+          <div id="albumInfo">
+            <small id="count"></small>
+            <em id="moment"></em>
+            <p id="storyLine"></p>
+            <div><button id="earlier" aria-label="Previous memory">‹</button><button id="view">View photographs</button><button id="later" aria-label="Next memory">›</button></div>
+          </div>
+        </div>
+      </section>
+      <section class="top">
+        <h2>Muhurtham</h2>
+        <div id="wicks"></div>
+        <p id="hint">Light the five wicks</p>
+        <div class="foot" id="date" hidden>
+          <strong id="timer"></strong><br /><a id="google" target="_blank"
+            >Google Calendar</a
+          >
+          <a id="ics" download="Laxman-Harika.ics">Download .ics</a>
+        </div>
+      </section>
+      <section id="celebrations">
+        <h2>The celebrations</h2>
+        <p>Turn a card for the venue and dress code.</p>
+        <div id="cards"></div>
+      </section>
+      <section id="venue">
+        <div id="drag"><span>
+          <button id="left" aria-label="Rotate left">↶</button>　Drag to
+          rotate　<button id="right" aria-label="Rotate right">↷</button></span>
+        </div>
+        <article>
+          <small>The venue</small>
+          <h2>Sri Meenakshi Kalyana Mandapam</h2>
+          <p>12 West Chitrai Street, Madurai, Tamil Nadu</p>
+          <a
+            target="_blank"
+            href="https://www.google.com/maps/search/?api=1&query=Sri+Meenakshi+Kalyana+Mandapam+Madurai"
+            >Open in Google Maps ↗</a
+          >
+          <details>
+            <summary>Travel & stay</summary>
+            Plan your stay near the temple. Allow extra time for the morning
+            procession.
+          </details>
+        </article>
+      </section>
+      <section id="feast">
+        <small>Virundhu</small>
+        <h2 id="feastTitle">A feast is served on a banana leaf</h2>
+        <div id="banana" aria-hidden="true"></div>
+        <em id="dish" aria-live="polite">A banana leaf awaits</em>
+        <p id="course"></p>
+        <button id="serve">Serve a dish</button>
+      </section>
+      <section id="rsvp">
+        <form id="reply">
+          <h2>Your Reply</h2>
+          <input
+            required
+            maxlength="80"
+            id="guest"
+            placeholder="Your name"
+            aria-label="Your name"
+          /><div id="attendance"><label
+            ><input type="radio" name="yes" value="1" checked /> Joyfully
+            attend</label
+          >
+          <label
+            ><input type="radio" name="yes" value="0" /> Respectfully
+            miss</label
+          >
+          </div><fieldset>
+            <legend>A lamp for each guest</legend>
+            <div id="seats"></div>
+            <small>Celebrations to attend</small>
+            <div id="choices"></div>
+            <select aria-label="Meal preference" id="meal">
+              <option>Vegetarian</option>
+              <option>Jain</option>
+              <option>Vegan</option>
+              <option>No onion or garlic</option>
+            </select><small>At the feast</small><div id="food"></div>
+          </fieldset>
+          <button type="button" id="seal">Hold to seal your reply</button><output></output>
+        </form>
+      </section>
+      <section id="tank" class="top">
+        <small>Blessings</small>
+        <h2 id="total"></h2>
+        <p>Tap or drag to shower rice and petals</p>
+        <form id="wish" class="foot">
+          <p id="recent"></p>
+          <input
+            maxlength="140"
+            required
+            id="message"
+            placeholder="Write a blessing"
+            aria-label="Blessing"
+          /><button>Float a lamp</button><output></output>
+        </form>
+      </section>
+      <section id="ending"><button id="light">Light the first lamp</button><div class="farewell"><small>With love from both our families</small>
+        <h2>Laxman & Harika</h2>
+        <small>11 February 2027 · Madurai</small><button class="ghost" data-go="1">Return to the temple ↑</button
+        ><a class="ghost" href="https://www.instagram.com/sai_teja_gajavelli_007/" target="_blank" rel="noopener noreferrer">Artwork &amp; Credits · Sai Teja Gajavelli ↗</a>
+      </div></section>
+    </main>
+    <dialog>
+      <div id="content"></div>
+      <button id="close">Close</button>
+    </dialog>
+    <script src="vendor/lenis.min.js"></script>
+    <script src="vendor/gsap.min.js"></script>
+    <script type="module" src="app.js"></script>
+  </body>
+</html>
+

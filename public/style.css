@@ -1,0 +1,1066 @@
+@font-face {
+  font-family: Wedding;
+  src: url(vendor/@fontsource/cormorant-garamond/files/cormorant-garamond-latin-500-normal.woff2);
+}
+@font-face {
+  font-family: Wedding;
+  src: url(vendor/@fontsource/cormorant-garamond/files/cormorant-garamond-latin-500-italic.woff2);
+  font-style: italic;
+}
+@font-face {
+  font-family: Cinzel;
+  src: url(vendor/@fontsource/cinzel/files/cinzel-latin-400-normal.woff2);
+}
+* {
+  box-sizing: border-box;
+}
+body {
+  margin: 0;
+  background: #100b15;
+  color: #fff2d8;
+  text-align: center;
+  font:
+    20px Wedding,
+    Georgia,
+    serif;
+}
+html {
+  scroll-behavior: auto;
+}
+#scene,
+.sky,
+canvas {
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+}
+.sky {
+  background: linear-gradient(#173672, #5176bb 55%, #c4d5ea);
+  will-change: opacity;
+}
+.sky:after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: var(--image) center/cover;
+  opacity: var(--alpha, 1);
+  mask-image: var(--mask, linear-gradient(black, black));
+}
+header {
+  position: fixed;
+  inset: 16px 3% auto;
+  display: flex;
+  justify-content: space-between;
+  z-index: 5;
+  pointer-events: none;
+}
+header button {
+  pointer-events: auto;
+}
+button,
+a,
+select,
+input,
+dialog,
+article,
+form,
+nav {
+  color: inherit;
+  background: #300f13ed;
+  border: 1px solid #e8b06788;
+  border-radius: 5px;
+  padding: 0.8em 1.3em;
+  font: inherit;
+}
+button,
+a,
+summary {
+  cursor: pointer;
+}
+button,
+a {
+  font:
+    600 12px Cinzel,
+    serif;
+  letter-spacing: 0.07em;
+  display: inline-block;
+  text-decoration: none;
+  transition: 0.3s;
+}
+button:hover,
+a:hover {
+  background: #733531;
+  color: white;
+  border-color: gold;
+}
+.ghost {
+  background: transparent;
+  border: 0;
+  text-shadow: 0 2px 6px #110912;
+}
+nav {
+  position: fixed;
+  top: 70px;
+  left: 3%;
+  z-index: 6;
+  max-height: 80dvh;
+  overflow: auto;
+  padding: 10px;
+}
+nav button {
+  display: block;
+  width: 100%;
+  text-align: left;
+  border: 0;
+}
+aside {
+  position: fixed;
+  right: 1%;
+  top: 50%;
+  transform: translateY(-50%);
+  z-index: 4;
+}
+aside button {
+  display: block;
+  border: none;
+  background: none;
+  padding: 7px;
+}
+aside button:before {
+  content: "";
+  display: block;
+  width: 5px;
+  height: 5px;
+  transform: rotate(45deg);
+  border: 1px solid #ffe6ab99;
+}
+aside .on:before {
+  background: #ffdf8c;
+  box-shadow: 0 0 10px gold;
+}
+section {
+  position: relative;
+  min-height: 100svh;
+
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  gap: 16px;
+  padding: 80px 5% 65px;
+  text-shadow: 0 2px 12px #16080a;
+  isolation: isolate;
+}
+.top {
+  justify-content: flex-start;
+}
+.foot {
+  position: absolute;
+  bottom: 5%;
+  max-width: 95%;
+}
+h1,
+h2,
+p {
+  margin: 0;
+  font-weight: 400;
+}
+h1 {
+  font-size: clamp(43px, 12vw, 190px);
+  line-height: 1.1;
+  letter-spacing: -0.055em;
+  color: #ffe4c6;
+  text-shadow:
+    0 0 28px #ffcf8980,
+    0 3px 11px #4220376b;
+}
+h2 {
+  font-size: clamp(42px, 6vw, 94px);
+  line-height: 1.02;
+}
+i {
+  color: #ffda98;
+}
+em {
+  display: block;
+  font-size: clamp(23px, 3vw, 50px);
+  max-width: 690px;
+}
+small,
+legend,
+strong {
+  display: block;
+  font: 13px Cinzel;
+  letter-spacing: 0.16em;
+  margin: 14px 0;
+}
+#kolam {
+  background: none;
+  border: 0;
+  width: min(54vh, 80vw);
+}
+#families,
+#photos,
+#cards {
+  display: flex;
+  gap: 2vw;
+  max-width: 100%;
+  perspective: 1000px;
+}
+#families button {
+  background: linear-gradient(90deg, #49101b, #872d36, #451018);
+  border: 5px double #e6bc75;
+  width: min(32vw, 320px);
+  padding: 20px 5px;
+  font: clamp(15px, 2vw, 26px) Wedding;
+  box-shadow:
+    0 -6px #cca253,
+    0 6px #cca253;
+}
+#families span {
+  display: block;
+  overflow: hidden;
+  max-height: 0;
+  transition: 1s;
+  font-size: 0.8em;
+}
+#families .open span {
+  max-height: 300px;
+}
+#photos button,
+#photo {
+  width: min(18vw, 32vh);
+  aspect-ratio: 0.78;
+  background-image: url(screenshots/our-story.webp);
+  background-size: 1370% auto;
+  border: 5px ridge #edc384;
+  box-shadow: 0 12px 30px #210b0d88;
+  transform-origin: top;
+}
+#photos button:hover {
+  transform: rotate(6deg);
+}
+#photo {
+  width: min(60vw, 45vh);
+  margin: auto;
+}
+dialog {
+  max-width: 90vw;
+  max-height: 90vh;
+}
+dialog::backdrop {
+  background: #090611cb;
+}
+dialog button {
+  margin: 8px;
+}
+#wicks button {
+  padding: 12px 8px;
+  min-width: min(16vw, 90px);
+  font-size: clamp(10px, 1.3vw, 20px);
+  border-radius: 50% 50% 5px 5px;
+}
+#wicks .on,
+#seats .on {
+  box-shadow: 0 0 15px #ffb328;
+  background: #863419;
+}
+#date,
+#wish {
+  background: #230e13ee;
+  border-radius: 8px;
+  padding: 12px;
+}
+#timer {
+  font-size: 18px;
+}
+#cards {
+  overflow: auto;
+  gap: 12px;
+  padding: 12px 0;
+  scroll-snap-type: x mandatory;
+}
+#cards button,
+article {
+  color: #361716;
+  text-shadow: none;
+  background: linear-gradient(125deg, #fff7e6, #e6cea8);
+  text-align: left;
+}
+#cards button {
+  flex: 1 0 185px;
+  max-width: 250px;
+  min-height: 330px;
+  display: flex;
+  flex-direction: column;
+  gap: 15px;
+  font: 17px Wedding;
+  letter-spacing: 0;
+  padding: 0 0 20px;
+  overflow: hidden;
+  scroll-snap-align: center;
+}
+#cards button > *:not(div) {
+  margin: 0 12px;
+}
+#cards b {
+  font-size: 23px;
+}
+#cards small {
+  margin-top: auto !important;
+  font-size: 11px;
+}
+#cards div {
+  width: 100%;
+  aspect-ratio: 1.28;
+  background: url(screenshots/celebrations.webp);
+  background-size: 680% auto;
+}
+#venue {
+  flex-direction: row;
+  justify-content: space-between;
+}
+article {
+  width: min(40%, 420px);
+  padding: 32px;
+}
+article h2 {
+  font-size: clamp(30px, 4vw, 58px);
+}
+article a {
+  color: ivory;
+  margin: 20px 0;
+}
+#drag {
+  width: 52%;
+  padding-top: 48vh;
+  touch-action: pan-y;
+  cursor: grab;
+}
+#banana {
+  width: min(80vw, 780px);
+  height: min(35vh, 38vw);
+  background:
+    linear-gradient(#0000 49%, #d7dc8a 50%, transparent 52%),
+    repeating-linear-gradient(73deg, #ffffff0a 0 2px, transparent 3px 7px),
+    linear-gradient(110deg, #427031, #99b448, #305929);
+  border-radius: 5% 40% 10% 35%;
+  transform: perspective(620px) rotateX(28deg);
+  box-shadow: 0 32px 60px #160800;
+  position: relative;
+}
+#banana div {
+  position: absolute;
+  background: url(screenshots/feast.webp);
+  border-radius: 50%;
+  aspect-ratio: 1;
+  box-shadow: 2px 6px 8px #1f110877;
+}
+form {
+  width: min(95%, 530px);
+  padding: 22px;
+  background: #230f0eee;
+  font-size: 17px;
+}
+form h2 {
+  font-size: 45px;
+}
+input:not([type="radio"], [type="checkbox"]),
+select {
+  padding: 9px;
+  margin: 10px auto;
+  max-width: 100%;
+}
+#guest {
+  display: block;
+  background: #f2d29e;
+  color: #361716;
+}
+fieldset {
+  border: 0;
+  margin: 10px 0;
+  padding: 0;
+}
+label {
+  display: inline-block;
+}
+#seats button {
+  padding: 8px 3%;
+}
+output {
+  display: block;
+}
+#recent {
+  overflow-wrap: anywhere;
+}
+#seal {
+  background: #982021;
+}
+@media (max-width: 760px) {
+  aside {
+    display: none;
+  }
+  small {
+    font-size: 10px;
+  }
+  section {
+    padding-inline: 4%;
+  }
+  #venue {
+    flex-direction: column;
+  }
+  article,
+  #drag {
+    width: 95%;
+  }
+  article {
+    padding: 16px;
+  }
+  #drag {
+    padding-top: 35vh;
+  }
+  #photos {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+  }
+  #photos button {
+    width: min(30vw, 16vh);
+  }
+  #families button {
+    width: 43vw;
+  }
+  #cards button {
+    flex-basis: 68vw;
+  }
+  form {
+    padding: 12px;
+  }
+  header button {
+    font-size: 10px;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  * {
+    transition: none !important;
+  }
+}
+.sky[data-chapter="0"]:after {
+  background-position: 85% center;
+}
+.sky[data-chapter="3"]:after {
+  inset: -12%;
+  filter: brightness(0.72);
+}
+.sky[data-chapter="3"]:after {
+  filter: blur(5px) brightness(0.6);
+}
+.sky[data-chapter="6"] {
+  background: linear-gradient(#49769e, #c3a375 60%, #69341d) !important;
+}
+.sky[data-chapter="12"]:after {
+  background-position: 50% center;
+}
+#cards div {
+  background-size: 715% auto;
+}
+#cards {
+  scrollbar-width: thin;
+  scrollbar-color: #a98155 transparent;
+}
+#photos button,
+#photo {
+  background-size: 1620% auto;
+}
+#kolam {
+  touch-action: none;
+}
+.floating {
+  position: absolute;
+  top: 70%;
+  width: 42px;
+  height: 13px;
+  border-radius: 0 0 30px 30px;
+  background: #b96517;
+  box-shadow: 0 0 35px orange;
+}
+.floating:before {
+  content: "";
+  display: block;
+  margin: -24px auto;
+  width: 12px;
+  height: 24px;
+  background: #fff8ae;
+  box-shadow: 0 0 14px gold;
+  border-radius: 100% 0 100% 50%;
+}
+section:first-child .foot {
+  background: #11265466;
+  backdrop-filter: blur(8px);
+}
+@media (max-width: 480px) {
+  #wicks button {
+    padding-inline: 3px;
+  }
+  #wish input {
+    width: 55%;
+  }
+  #wish button {
+    font-size: 10px;
+  }
+  #reply {
+    font-size: 15px;
+  }
+  #seats button {
+    padding: 7px 2.5%;
+  }
+}
+
+html.lenis,
+html.lenis body {
+  height: auto;
+}
+nav,
+dialog {
+  overscroll-behavior: contain;
+}
+html:has(dialog[open]) {
+  overflow: hidden;
+}
+
+.sky[data-chapter="0"] {
+  overflow: hidden;
+}
+.sky[data-chapter="0"]::before,
+.sky[data-chapter="0"]::after {
+  content: "";
+  position: absolute;
+  inset: -2% -9% -1%;
+  background: url(screenshots/clouds.webp) center bottom / 100% 100% no-repeat;
+  mask-image: none;
+  animation: skyDrift 38s ease-in-out infinite alternate;
+}
+.sky[data-chapter="0"]::after {
+  opacity: 0.62;
+  inset: 8% -16% -8%;
+  mask-image: linear-gradient(transparent 56%, black 94%);
+  animation: cloudDrift 26s ease-in-out infinite alternate;
+}
+@keyframes skyDrift {
+  from {
+    transform: translateX(-5%);
+  }
+  to {
+    transform: translateX(6%) scale(1.035);
+  }
+}
+@keyframes cloudDrift {
+  from {
+    transform: scaleX(-1) translateX(-10%);
+  }
+  to {
+    transform: scaleX(-1) translateX(9%) translateY(-3%);
+  }
+}
+#opening {
+  padding: 0;
+  min-height: 100svh;
+  background:
+    radial-gradient(ellipse closest-side, #0a17442b, transparent),
+    linear-gradient(#04143242, transparent 32%, transparent 78%, #0b174371);
+}
+#opening > div {
+  width: 100%;
+  margin-top: -2vh;
+}
+#opening h1 {
+  font-size: min(10.75vw, 20vh);
+  letter-spacing: -0.048em;
+  line-height: 1.19;
+  white-space: nowrap;
+  color: #ffead3;
+  background: linear-gradient(
+    170deg,
+    #ffdda9 4%,
+    #fff5e6 37%,
+    #ffddb7 65%,
+    #ffc997
+  );
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+  text-shadow: none;
+  filter: drop-shadow(0 3px 9px #0b164490) drop-shadow(0 0 17px #ffd59c4a);
+}
+#opening h1 i {
+  font-size: 0.82em;
+  padding: 0 0.035em;
+}
+#opening em {
+  margin: 0 auto;
+  font-size: clamp(23px, 2.6vw, 46px);
+  color: #fff9ed;
+}
+#opening small {
+  font-size: clamp(10px, 0.92vw, 16px);
+  letter-spacing: 0.24em;
+  margin: 1.6em 0;
+  color: #fff1d8;
+}
+#opening .eyebrow {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 1.3em;
+}
+.eyebrow:before,
+.eyebrow:after {
+  content: "";
+  height: 1px;
+  width: clamp(40px, 6vw, 95px);
+  background: linear-gradient(90deg, transparent, #ffe3ae);
+}
+.eyebrow:after {
+  transform: rotate(180deg);
+}
+#opening .foot {
+  background: none;
+  backdrop-filter: none;
+  color: #fff9ec;
+  font-size: 11px;
+  letter-spacing: 0.22em;
+  text-shadow:
+    0 1px 5px #142040,
+    0 0 12px #0c1c43;
+  bottom: 2%;
+}
+#opening .foot:after {
+  content: "";
+  display: block;
+  width: 11px;
+  height: 11px;
+  border: solid #ffebcb;
+  border-width: 0 1px 1px 0;
+  transform: rotate(45deg);
+  margin: 9px auto;
+  animation: invite 2.4s ease-in-out infinite;
+}
+@keyframes invite {
+  50% {
+    transform: translateY(6px) rotate(45deg);
+  }
+}
+body:has(.sky[data-chapter="0"]):has(aside button:first-child.on)
+  header
+  button {
+  background: #13285642;
+  border: 1px solid #ffe3b84d;
+  border-radius: 30px;
+  backdrop-filter: blur(8px);
+}
+@media (max-aspect-ratio: 4/5) {
+  .sky[data-chapter="0"]::before,
+  .sky[data-chapter="0"]::after {
+    background-size: 135% 74%;
+    mask-image: linear-gradient(transparent 27%, black 48%);
+  }
+  .sky[data-chapter="0"]::after {
+    mask-image: linear-gradient(transparent 63%, black 100%);
+  }
+  #opening h1 {
+    white-space: normal;
+    font-size: 21vw;
+    line-height: 0.98;
+    padding-block: 10px;
+  }
+  #opening h1 i {
+    display: block;
+    font-size: 0.58em;
+    line-height: 0.84;
+  }
+  #opening em {
+    margin-top: 14px;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .sky[data-chapter="0"]::before,
+  .sky[data-chapter="0"]::after,
+  #opening .foot:after {
+    animation: none;
+  }
+}
+body:has(aside button:first-child.on) header button {
+  background: #0b205538;
+  border: 1px solid #fff1c35c;
+  border-radius: 30px;
+  backdrop-filter: blur(8px);
+}
+
+main section:nth-child(2) {
+  padding-top: 7vh;
+  background: linear-gradient(
+    #132d634d,
+    transparent 42%,
+    transparent 73%,
+    #23150966
+  );
+}
+main section:nth-child(2) h2 {
+  font-size: min(8.6vw, 13vh);
+  color: #ffe3bd;
+  letter-spacing: -0.04em;
+}
+main section:nth-child(2) .foot {
+  background: transparent;
+  border: 0;
+  text-shadow: 0 2px 6px black;
+  font: italic clamp(22px, 2.2vw, 40px) Wedding;
+}
+main section:nth-child(3) {
+  justify-content: end;
+  background: linear-gradient(transparent 60%, #190e0988);
+}
+main section:nth-child(4) {
+  background: radial-gradient(ellipse, transparent, #170b0380);
+}
+
+#kolam{width:min(65svh,92vw);aspect-ratio:1;padding:0;touch-action:pan-y}
+#kolam canvas{position:static;width:100%;height:auto;display:block;transform:perspective(900px) rotateX(20deg)}
+body.projected #kolam canvas{visibility:hidden}
+#threshold{padding-block:8svh;gap:2svh}
+#threshold em{font-size:clamp(20px,2.2vw,34px)}
+
+@media (max-width: 680px) {
+  main section:nth-child(2) {
+    padding-top: 12vh;
+  }
+}
+
+
+/* Keep the book and its touch target in the same scene as the page moves. */
+#hall{
+  height:100svh;overflow:hidden;padding:0;
+  background:linear-gradient(180deg,#15090052,transparent 17%,transparent 71%,#140600ac),url(screenshots/mandapam.webp) center/ max(100%,139svh) 100% no-repeat;
+  color:#fff1ce;
+}
+#hall .dedication{position:absolute;top:26%;transform:translateY(-50%);text-shadow:0 2px 12px #210900}
+#hall small{display:flex;align-items:center;justify-content:center;gap:14px;color:#ffdc95;letter-spacing:.22em;font-size:clamp(12px,1.55svh,18px);margin:0 0 1.2svh}
+#hall small:before,#hall small:after{content:"";width:4vw;height:1px;background:linear-gradient(90deg,transparent,#f3bf6e)}
+#hall small:after{transform:scaleX(-1)}
+#hall h2{font:500 min(8.3svh,6.2vw) Wedding;letter-spacing:-.035em;line-height:1.06}
+#hall em{font-size:min(3.2svh,2.7vw);margin:1svh auto 0;color:#fff0d9}
+#leaf{position:absolute;bottom:6%;padding:16px 30px;border-radius:4px;background:linear-gradient(#722718,#47130c);border:1px solid #edba6f;box-shadow:inset 0 0 0 3px #51170e,inset 0 0 0 4px #fcd39359,0 6px 20px #29060088;color:#ffdfa6;letter-spacing:.12em;font-size:14px}
+#leaf:hover,#leaf:focus-visible{background:#862c14;box-shadow:0 0 25px #f8a04577}
+#hall .book{position:absolute;top:46%;width:max(32%,44svh);height:20%;cursor:pointer}
+#hall .dust{position:absolute;width:3px;height:3px;border-radius:50%;background:#ffe8b4;box-shadow:0 0 7px 2px #ffae4f80;pointer-events:none;opacity:0;animation:drifting 8s ease-in-out infinite}
+@keyframes drifting{0%{transform:translate(0,6vh)}50%{opacity:.75}100%{transform:translate(26px,-9vh)}}
+#hall .lamplight{position:absolute;top:45%;left:calc(50% - max(31.5%,43.8svh));transform:translate(-50%,-50%);width:22svh;height:18svh;background:radial-gradient(ellipse,#ffbe5466,transparent 68%);mix-blend-mode:screen;animation:lampPulse 1.4s ease-in-out infinite alternate;pointer-events:none}
+#hall .lamplight.right{left:calc(50% + max(31.5%,43.8svh));animation-delay:-.7s}
+@keyframes lampPulse{0%,68%{opacity:.48}25%,100%{opacity:.95}}
+dialog:has(.olai){padding:clamp(24px,5vw,56px);width:min(720px,92vw);color:#491b0a;border:6px double #854721;background:repeating-linear-gradient(0deg,#8739000a 0 1px,transparent 1px 4px),linear-gradient(95deg,#ba702f,#f6cc8b 8%,#ffe2a4 50%,#efbf78 92%,#b16b2b);box-shadow:0 30px 80px #120500a1;animation:unfold .55s ease-out}
+dialog:has(.olai)::backdrop{background:#160903aa;backdrop-filter:blur(4px)}
+.olai h2{font-size:clamp(38px,6vw,72px);margin:20px auto;color:#751c0b}
+.olai p{font-size:clamp(21px,2.3vw,30px);line-height:1.22;max-width:32ch;margin:18px auto}
+.olai strong{font-size:16px;font-weight:bold;letter-spacing:.06em;border-block:1px solid #692f1366;padding:16px 0}
+dialog:has(.olai) button{color:#ffdea1}
+@keyframes unfold{from{opacity:0;transform:perspective(800px) rotateX(25deg) scale(.86)}to{opacity:1;transform:none}}
+@media(max-aspect-ratio: 1/1){
+ #hall{background-image:linear-gradient(180deg,#1f090324,transparent 62%,#17030073),url(screenshots/mandapam-tall.webp);background-size:100% 100%}
+ #hall .dedication{top:31%}
+ #hall h2{font-size:min(11vw,7svh)}
+ #hall em{font-size:clamp(18px,4.6vw,26px)}
+ #hall small{font-size:12px}
+ #hall .book{width:55%;top:47%;height:13%}
+ #hall .lamplight{top:49%;left:20%}
+ #hall .lamplight.right{left:80%}
+ #leaf{bottom:12%}
+}
+@media(max-height:500px){#hall small{display:none}#leaf{bottom:3%;padding:11px 20px;font-size:12px}}
+@media(prefers-reduced-motion:reduce){#hall .dust,#hall .lamplight,dialog:has(.olai){animation:none}}
+
+
+#walk{display:none}
+@media(prefers-reduced-motion:no-preference){
+ body:not(.fallback) #walk{display:block;height:315svh;pointer-events:none}
+}
+#passageTitle,#passageLine{position:fixed;top:48%;left:50%;transform:translate(-50%,-50%);width:96%;opacity:0;text-shadow:0 2px 9px #150900,0 0 24px #150600;z-index:2;color:#fff3db}
+#passageTitle small{color:#ffe8b4;font-size:clamp(14px,1.4vw,24px)}
+#passageTitle h2{font-size:clamp(42px,7vw,110px)}
+#passageLine{font-size:clamp(23px,3vw,46px)}
+#threshold{height:100svh;padding:0;gap:0}
+#threshold small{position:absolute;top:8%}
+#threshold em{position:absolute;bottom:12%;font-size:clamp(15px,2.4svh,24px)}
+#enterTemple{position:absolute;bottom:3%;padding:1.35svh 24px;font-size:clamp(12px,1.75svh,16px);background:linear-gradient(#722718,#47130c);border:1px solid #edba6f;color:#ffdfa6}
+#enterTemple:hover{box-shadow:0 0 20px #ffb14b80}
+#lineage{background:radial-gradient(ellipse at center,#120904c9,#150500ec),url(screenshots/mandapam.webp) center/cover}
+
+body.projected #hall{background:linear-gradient(transparent 55%,#120702bb 80%,#12070288)}
+body.projected #hall .lamplight{display:none}
+body.projected #hall .dedication{top:73%;width:100%}
+body.projected #hall h2{font:500 min(6svh,8vw) Cinzel;letter-spacing:.09em}
+body.projected #hall em{font-size:clamp(17px,3svh,32px);margin:0}
+body.projected #hall small{display:none}
+body.projected #leaf{bottom:5%;padding:1.3svh 20px}
+body.projected #hall .book{top:32%;height:30%;width:min(90vw,85svh)}
+body.projected #lineage{background:linear-gradient(#12050155,transparent 42%,#12050120)}
+#lineage{overflow:hidden;height:100svh;padding:0}
+#lineage h2{position:absolute;top:13%;font:500 min(5.5vw,5.6svh) Cinzel;letter-spacing:.08em;color:#ffe7ae;text-shadow:0 2px 12px black}
+#lineage p{position:absolute;top:48%;width:19vw;font:italic min(2.15vw,3.6svh)/1.18 Wedding;text-shadow:0 2px 6px #000}
+#families{position:absolute;width:min(82vw,150svh);justify-content:space-between;align-items:flex-start;top:25%;gap:0;--drop:min(58svh,43vw);--rod:clamp(9px,1.85svh,20px)}
+#families button{position:relative;width:31%;padding:0;border:none;box-shadow:none;background:none;letter-spacing:0;touch-action:none;user-select:none;cursor:grab;transition:none;overflow:visible}
+#families button.pulling{cursor:grabbing}
+#families i{position:absolute;bottom:94%;left:3%;width:94%;height:38svh;border-inline:1px solid #da9c4f;pointer-events:none;transform:perspective(600px) rotateX(-16deg);transform-origin:bottom}
+#families button:before,#families button:after{content:"";display:block;position:relative;left:-8%;width:116%;height:var(--rod);border-radius:50px;background:linear-gradient(90deg,#642805,#ffcf78 2%,#8c4214 4%,transparent 5% 95%,#8c4214 96%,#ffcf78 98%,#642805),linear-gradient(#743411,#ffdf9a 27%,#b75e1c 66%,#65270b 85%,#dc914d);box-shadow:0 4px 8px #10030099;z-index:1}
+#families button:after{height:max(16px,var(--rod))}
+.silk{height:0;overflow:hidden;background:linear-gradient(90deg,#330509,#771621 14%,#530b13 50%,#771621 86%,#330509);transition:height .88s cubic-bezier(.2,.66,.24,1);box-shadow:0 8px 24px #0008}
+.pulling .silk{transition:none}
+.inscription{height:var(--drop);padding:5%;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:min(.65svh,.6vw);outline:3px double #dfad69;outline-offset:-7px;font:400 min(2.95svh,1.9vw)/1.12 Wedding;color:#ffebbe}
+.inscription strong{font-size:1.62em;font-weight:400}
+.inscription small{font-size:.73em;color:#f9c278;margin:3% 0}
+.inscription em{font-size:1em}
+@media(max-aspect-ratio:1/1){
+ #families{width:84vw;--drop:min(39svh,72vw);top:26%}
+ #families button{width:44%}
+ #lineage p{top:19%;width:90%;font-size:clamp(16px,4.6vw,26px)}
+ #lineage h2{top:11%;font-size:7vw}
+ .inscription{font-size:min(2.45svh,3.55vw);padding:8%}
+ .inscription strong{font-size:1.32em}
+}
+@media(prefers-reduced-motion:reduce){.silk{transition:none}}
+@media(max-height:490px){body.projected #hall em{display:none}}
+
+
+#lineage{overflow-anchor:none}
+#families button:focus-visible{outline:2px solid #ffce85;outline-offset:5px}
+@media(max-width:480px){#families{--drop:min(39svh,75vw)}.inscription small{margin:1% 0}}
+
+#story{height:555svh;padding:0;display:block;background:none}
+#album{position:sticky;top:0;height:100svh;overflow:hidden;text-align:center;color:#391909;text-shadow:0 1px 7px #fff5db99;background:linear-gradient(transparent 62%,#ffefd059 84%,#f4d3a52e)}
+#album h2{position:absolute;top:10%;width:100%;font:500 clamp(14px,2.3svh,23px) Cinzel;letter-spacing:.25em;color:#fff7eb;text-shadow:0 2px 5px #281400}
+#photos{position:absolute;left:50%;top:27%;display:flex;--width:min(21svh,18vw);--step:min(40svh,29vw);width:max-content;max-width:none;gap:calc(var(--step) - var(--width));transform:translateX(calc(-.5 * var(--width) - var(--cursor) * var(--step)));flex-wrap:nowrap;perspective:none}
+#photos:before{content:"";position:absolute;top:-5svh;left:-100vw;right:-100vw;height:2px;background:#604425;box-shadow:0 1px #ffdc9f}
+#photos button,#photo{aspect-ratio:3/4;background-size:204% 204%;background-repeat:no-repeat;border:solid .8svh #fff4d8;border-radius:1px;box-shadow:0 0 0 2px #a0783c,0 0 0 3px #f8de95,0 6px 12px #35140670}
+#photos button{width:var(--width);height:auto;position:relative;flex:none;padding:0;animation:swayPhoto 5.5s ease-in-out infinite alternate;transform-origin:50% -5svh;overflow:visible}
+#photos button:before{content:"";position:absolute;width:72%;left:14%;bottom:100%;height:6svh;border-inline:2px solid #805529}
+#photos button:after{content:"";position:absolute;left:5%;top:calc(100% + 6svh);width:96%;height:1.6svh;filter:blur(4px);background:#2a190e66;transform:skewX(-48deg)}
+#photos button[aria-current=true]{scale:1.07}
+#photos button:hover{scale:1.12}
+@keyframes swayPhoto{from{transform:rotate(calc(var(--tilt) - 1deg))}to{transform:rotate(calc(var(--tilt) + 1.4deg))}}
+#albumInfo{position:absolute;bottom:5%;width:100%;display:grid;justify-items:center;gap:1svh}
+#albumInfo em{font:italic 500 clamp(30px,5.6svh,70px)/1 Wedding}
+#albumInfo p{font-size:clamp(16px,2.35svh,28px);width:89%}
+#albumInfo small{font:600 12px Cinzel;letter-spacing:.18em}
+#albumInfo button{margin:0 4px;padding:1.4svh 1.1em}
+#albumInfo button:not(#view){border-radius:50%;padding:0;width:36px;height:36px;font:22px Wedding}
+#albumInfo div{color:#ffedcf;display:flex;align-items:center}
+dialog:has(#photo){background:transparent;border:0;overflow:visible;text-align:center;width:96vw;max-width:96vw;padding:0;color:#ffedcc}
+dialog:has(#photo)::backdrop{background:#0e0509f2}
+#photo{width:min(70vw,53svh);margin:0 auto 2svh;border:0;box-shadow:0 12px 44px #0007;touch-action:pan-y}
+#caption{font:italic clamp(18px,3svh,30px) Wedding;display:block}
+#caption+small{font-size:12px}
+dialog:has(#photo) button{position:absolute;top:44%;margin:0;border-radius:100px;width:38px;height:38px;font:26px Wedding;padding:0}
+dialog:has(#photo) button:first-of-type{left:2%}
+dialog:has(#photo) button:last-of-type{right:2%}
+dialog:has(#photo) #close{inset:-1% 1% auto auto;width:auto;padding:0 10px;font:12px Cinzel}
+@media(max-aspect-ratio:1/1){#photos{--width:min(22svh,47vw);--step:calc(var(--width) + 10vw)}#albumInfo{bottom:8%}}
+@media(max-height:520px){#albumInfo{bottom:2%}#storyLine,#count{display:none}#albumInfo em{font-size:24px}}
+@media(prefers-reduced-motion:reduce){#photos button{animation:none}}
+
+
+#caption{margin-inline:auto}
+@media(min-aspect-ratio:6/5){
+ #photos{--step:min(42svh,28vw);left:50%}
+}
+html{overflow-x:clip}
+
+#celebrations{gap:1svh;padding:8svh 4vw 4svh;background:linear-gradient(transparent,#1d0a1930 60%,#13051180)}
+#celebrations h2{font-size:clamp(36px,7.8svh,90px)}
+#celebrations p{font-size:clamp(16px,2.3svh,26px)}
+#cards{width:min(80vw,142svh);padding:2svh 4px;gap:1.2%;perspective:none}
+#cards button{flex:0 0 19%;position:relative;aspect-ratio:.595;min-height:0;max-width:none;overflow:visible;padding:0;background:transparent;border:none;display:block;perspective:1100px;container-type:inline-size}
+#cards button>span{position:absolute;inset:0;margin:0;display:flex;flex-direction:column;align-items:stretch;overflow:hidden;border:1px solid #d3a763;border-radius:4cqw;backface-visibility:hidden;transition:transform .68s cubic-bezier(.25,.7,.2,1);padding:0 7cqw 6cqw;gap:3cqw;background:linear-gradient(118deg,#fffaf0,#efdfc1);color:#371910;font:500 7.2cqw/1.13 Wedding;box-shadow:0 9px 16px #10030950}
+#cards button .reverse{background:linear-gradient(130deg,#512c22f7,#230f16fa);color:#ffedcf;transform:rotateY(180deg);padding-top:8cqw}
+#cards .turned .front{transform:rotateY(-180deg)}
+#cards .turned .reverse{transform:rotateY(0)}
+#cards .front i{background-image:url(screenshots/celebrations.webp);background-size:701% auto;flex:0 0 59cqw;margin:0 -7cqw 3cqw}
+#cards b{font-size:11cqw;line-height:1;letter-spacing:-.035em}
+#cards .reverse b{min-height:34cqw}
+#cards strong,#cards u,#cards small{font:600 5.4cqw/1.4 Arial,sans-serif}
+#cards strong,#cards .reverse i{margin-top:auto}
+#cards small{margin:3cqw 0 0!important;color:#dfb68e;letter-spacing:.11em;text-transform:uppercase;font-size:4.9cqw}
+#cards u{text-decoration:none;border-top:1px solid #b6977677;padding-top:4cqw}
+#cards .reverse i{width:18cqw;height:12cqw;background:var(--cloth);box-shadow:20cqw 0 var(--trim),40cqw 0 #fff2d6;border:1px solid #ffffff55}
+#venue{padding:8vh 6vw;gap:0}
+#venue article{width:clamp(290px,26vw,455px);padding:clamp(18px,2vw,38px);border-radius:10px;box-shadow:0 16px 48px #13080ca3;font:500 clamp(16px,1.25vw,24px)/1.28 Wedding;max-height:80svh;overflow:auto}
+#venue h2{font-size:clamp(32px,3.1vw,56px);line-height:.99;margin:10px 0}
+#venue article a{display:block;text-align:center;background:#57191a;margin:16px 0;letter-spacing:.02em}
+#venue article small{font-size:12px;letter-spacing:.15em}
+#venue details{border-top:1px solid #94764e70;padding-top:12px}
+#venue summary{font-weight:bold}
+#drag{position:absolute;left:3%;width:56%;top:12%;height:80%;padding:0;display:flex;align-items:end;justify-content:center;user-select:none}
+#drag:active{cursor:grabbing}
+#drag span{display:flex;align-items:center;gap:10px;padding:3px 6px;border-radius:50px;background:#1a090ada;font:500 14px Cinzel}
+#drag button{font:20px Wedding;padding:6px 12px;border:0;background:transparent}
+#venue article{margin-left:auto}
+#feast{overflow:hidden;background:radial-gradient(ellipse,#9e673b88,#150c08d9),url(screenshots/feast.webp) left 60% / 900% auto;gap:1.2svh;padding:0}
+#feast h2{font:italic clamp(23px,3.6svh,45px) Wedding}
+#banana{width:min(111vw,189svh);height:auto;aspect-ratio:1881/502;flex:none;transform:translateX(-4%);border:0;border-radius:0;box-shadow:none;background:url(screenshots/feast.webp) center 44.444% / 100% auto;cursor:pointer;mask-image:linear-gradient(90deg,transparent 3%,black 18% 87%,transparent 99%),linear-gradient(transparent,black 9% 96%,transparent);mask-composite:intersect}
+#banana:before{content:"";position:absolute;inset:0;background:linear-gradient(184deg,transparent 0 75%,#e2dd86 76% 79%,transparent 80%),repeating-linear-gradient(62deg,#faffb713 0 1px,transparent 2px 5px),radial-gradient(ellipse at 54% 38%,#bdd776,#638c32 45%,#35511f 74%);clip-path:polygon(27.4% 82%,36% 47%,40% 39%,43% 31%,47% 26%,51% 26%,77.6% 32%,81.7% 96%)}
+#banana span{display:block;position:absolute;border-radius:50%;background-image:url(screenshots/feast.webp);box-shadow:2px 4px 6px #1b190735;animation:placeDish .45s ease-out}
+@keyframes placeDish{from{opacity:0;transform:translateY(-45px) scale(.86)}}
+#dish{font-size:clamp(26px,4.3svh,52px);line-height:1}
+#course{font:italic clamp(16px,2.3svh,27px) Wedding;min-height:1.2em}
+#serve{background:#eed59b;color:#35150d;border-radius:3px}
+@media(max-width:900px),(max-aspect-ratio:1/1){
+ #cards{width:95vw;gap:14px;padding:14px 5vw;scroll-padding-inline:5vw}
+ #cards button{flex-basis:min(64vw,32svh)}
+ #celebrations h2{font-size:min(10vw,7svh)}
+ #banana{width:163vw}
+ #feast h2{max-width:90%}
+}
+@media(max-width:760px){
+ #venue{justify-content:end;padding:0 0 4svh}
+ #venue article{width:86%;margin:0 auto;max-height:41svh;padding:16px}
+ #venue h2{font-size:clamp(24px,3.45svh,34px)}
+ #drag{inset:9% 4% auto;width:92%;height:44%}
+ #venue article a{margin:8px 0}
+}
+@media(prefers-reduced-motion:reduce){#cards button>span{transition:none}#banana span{animation:none}}
+
+
+#cards strong{letter-spacing:0}
+#banana:after{content:"";position:absolute;left:31.4%;top:19%;width:3.1%;height:12%;background:inherit;background-size:3300% auto;background-position:29% 32%;mask-image:radial-gradient(black 48%,transparent 74%);pointer-events:none}
+#banana:before{background:linear-gradient(184deg,transparent 0 77%,#cbcf79 78% 80%,transparent 81%),repeating-linear-gradient(59deg,#faffb712 0 1px,transparent 2px 5px),radial-gradient(ellipse at 54% 38%,#94b263,#598630 45%,#35511f 74%);clip-path:polygon(27.4% 82%,35% 51%,39% 39%,43% 30%,47% 26%,51% 26%,77.6% 32%,81.7% 96%)}
+@media(max-width:760px){#drag{height:48%}}
+
+#rsvp{padding:4svh 0;background:linear-gradient(90deg,#08071445,transparent,#08071445)}
+#reply{position:relative;isolation:isolate;display:flex;flex-direction:column;align-items:center;justify-content:center;width:min(76svh,76vw);height:min(78svh,78vw);padding:1.6% 0;gap:1.55svh;border:1px solid #cc9359;background:radial-gradient(ellipse at 20% 28%,#80594180,transparent 50%),linear-gradient(#251c1cb5,#261009df),url(screenshots/temple-stone.webp) 99% 1%/206% 206%;border-radius:0;box-shadow:inset 0 0 48px #160906ad;font:500 clamp(11px,1.66svh,17px) Arial;color:#ffedce}
+#reply:before,#reply:after{content:"";position:absolute;top:-15%;height:128%;width:21%;background:url(screenshots/rsvp.png) 28.53% center/1333% 100%;pointer-events:none;mask-image:linear-gradient(90deg,transparent,#000 20%)}
+#reply:before{right:100%}
+#reply:after{left:100%;transform:scaleX(-1)}
+#reply h2{font:500 6svh/1 Wedding;letter-spacing:-.04em;text-shadow:0 2px 10px black}
+#reply h2:before{content:"";position:absolute;bottom:100%;left:-2%;width:104%;height:15%;background:linear-gradient(#100a05,#45311e 28%,#261608 30%,#4a3724 72%,#120903 75%,#463420 81%,#1e1008)}
+#guest{width:64%;margin:0;padding:.65svh 3%;text-align:center;font:600 max(16px,2.7svh) Wedding;background:repeating-linear-gradient(#ffffff0e 0 1px,transparent 1px 4px),linear-gradient(#ad6830,#edc887,#cb8e50);border:1px solid #c99550;box-shadow:0 5px 10px #0e0405;border-radius:100px}
+#guest::placeholder{color:#48230f}
+#reply fieldset{width:94%;margin:0;min-width:0}
+#reply fieldset[hidden]{display:none}
+#reply label{cursor:pointer;position:relative}
+#reply label input{position:absolute;opacity:0;width:1px;height:1px}
+#reply label:focus-within{outline:2px solid #ffdf87}
+#attendance,#food{display:flex;justify-content:center;gap:5px;width:96%;margin:auto}
+#attendance label,#food label{padding:1.34svh 3%;background:#271810c2;border:1px solid #8a6344;border-radius:4px;font-weight:600}
+#attendance label:has(:checked),#food label:has(:checked){color:#281208;background:linear-gradient(#ffe1a8,#c8914f);text-shadow:none}
+#reply legend,#reply small{display:block;color:#edc68b;font:600 clamp(10px,1.55svh,16px) Cinzel;letter-spacing:.09em;margin:1.2svh auto}
+#seats,#choices{display:flex;position:relative;width:100%;justify-content:space-around;align-items:flex-start;background:linear-gradient(transparent 57%,#110906 58%,#3a190b 67%,#b77d3d 69%,transparent 70%)}
+#seats{height:8svh}
+#seats button{position:relative;width:12%;height:100%;border:0;padding:5svh 0 0;background:none;box-shadow:none;font:bold 1.8svh Arial}
+#seats button:before{content:"";position:absolute;top:38%;left:20%;width:60%;height:21%;background:linear-gradient(110deg,#621f0c,#cc4920,#3d1007);border-radius:0 0 70px 70px}
+#seats .on:after,.floating:after{content:"";position:absolute;bottom:63%;left:68%;width:.85svh;height:2.6svh;border-radius:80% 15% 55% 50%;background:#fff7c7;box-shadow:0 0 8px 3px #ffbf56,0 0 24px 7px #ff9e3366;animation:lampPulse 1.3s infinite alternate}
+#choices{height:8.8svh;background-position:0 -1.7svh;background-repeat:no-repeat}
+#choices label{width:20%;font-size:min(1.55svh,1.6vw);text-decoration:underline;text-underline-offset:3px;opacity:.52}
+#choices label:has(:checked){opacity:1}
+#choices label:before{content:"";display:block;width:62%;height:3.3svh;background:url(screenshots/rsvp.png) 36.9% 64.4%/2540% auto;margin:0 auto 1.4svh;border-radius:50%;filter:grayscale(1)}
+#choices label:has(:checked):before{filter:drop-shadow(0 0 6px #ffb55880)}
+#choices label:nth-child(2):before{background-position-x:43.4%}
+#choices label:nth-child(3):before{background-position-x:50%}
+#choices label:nth-child(4):before{background-position-x:56.7%}
+#choices label:nth-child(5):before{background-position-x:63.3%}
+#meal{display:none}
+#food label{padding:1.25svh 2.6%;font-size:.94em}
+#seal{background:none;display:flex;align-items:center;border:0;gap:12px;padding:0;font:600 1.9svh Arial;user-select:none;touch-action:none;letter-spacing:0}
+#seal:before{content:"L&H";display:grid;place-items:center;width:6.8svh;height:6.8svh;color:#ffcc73;border-radius:50%;border:4px double #e49645;background:radial-gradient(#b91f21 50%,#e75231 51%,#6f0d11 61%,#dc2827);box-shadow:0 3px 6px #130400;font:600 1.55svh Cinzel}
+#seal.pressing:before{transition:.84s;transform:scale(.85) rotate(-15deg);box-shadow:0 0 20px 5px #ffd684}
+#reply output:not(:empty){position:absolute;top:100%;background:#22110a;padding:8px;color:#ffe7ad}
+#tank{padding:7svh 2vw 0;gap:.7svh;overflow:hidden;cursor:crosshair;background:linear-gradient(#04031285,transparent 35%,transparent 75%,#02041499)}
+#tank h2{font:italic 500 clamp(28px,5svh,62px) Wedding}
+#tank>p{font:600 clamp(11px,1.5svh,18px) Cinzel;letter-spacing:.12em}
+#wish{width:min(760px,94vw);background:none;border:none;padding:0;bottom:4svh}
+#wish input{background:#150b0cce;width:66%;font:italic 19px Wedding}
+#wish button{background:linear-gradient(#edcb94,#aa753b);color:#301408;padding:12px}
+#recent{max-height:3em;overflow:auto;font:italic 19px Wedding}
+.grain,.petal{position:fixed;z-index:9;pointer-events:none;width:3px;height:9px;background:#fff3ca;border-radius:70%}
+.petal{width:10px;height:15px;background:#ed5a54;border-radius:65% 20%}
+.petal:nth-child(even){background:#ffb637}
+#ending{padding:0;overflow:hidden}
+#ending .farewell{display:none}
+#ending.lit .farewell{display:grid;gap:1.4svh;justify-items:center;animation:thankYou 2s 2.3s both}
+#ending.lit:before{content:"";position:absolute;inset:0;background:#08041294;animation:thankYou 2s 2.3s both}
+#ending h2{font-size:min(10vw,13svh)}
+#light{position:absolute;bottom:12%;background:#140b0db5;font:italic 28px Wedding}
+#ending.lit #light{bottom:4%;font-size:18px;animation:thankYou 1s 3.1s both}
+@keyframes thankYou{from{opacity:0;transform:translateY(20px)}to{opacity:1;transform:none}}
+@media(max-aspect-ratio:1/1){
+ #reply{width:90vw;height:auto;min-height:70svh;gap:1.2svh;padding:3svh 0}
+ #reply:before,#reply:after{width:7%}
+ #reply h2{font-size:4.8svh}
+ #reply h2:before{height:6%}
+ #choices label{font-size:clamp(9px,2.4vw,14px);overflow-wrap:anywhere}
+ #food label{padding:1.2svh 1.2vw}
+ #wish input{width:100%;text-align:center}
+ #tank{padding-top:12svh}
+}
+@media(prefers-reduced-motion:reduce){#ending.lit .farewell,#ending.lit:before,#ending.lit #light,#seats .on:after{animation:none}}
+
+
+#seats button.on{background:none;box-shadow:none;color:#ffe5a0}#seats button[aria-pressed=true]{text-decoration:underline;text-underline-offset:3px}#reply{overflow:visible}#ending.lit .farewell{position:relative}#ending.lit:before{pointer-events:none}
+
+@media(max-aspect-ratio:1/1){
+ #choices label:first-child{width:25%}
+ #choices label:nth-child(2){width:15%}
+ #choices label{font-size:clamp(8px,2.36vw,13px)}
+ #choices label:before{width:11vw;height:4.9vw;margin-bottom:1.8svh}
+ #choices{height:8svh;background-position:0 -2.3svh}
+ #reply:before,#reply:after{background-position-x:28.1%}
+ #food label{font-size:clamp(10px,2.9vw,13px)}
+}
+#seal{-webkit-touch-callout:none}
+
+body.projected #hall .dedication{top:68%;color:#ffe3ae}
+body.projected #hall .book{top:35%;height:23%;width:min(94vw,90svh);cursor:zoom-in}
+body.projected #leaf{bottom:7%;font-size:clamp(12px,1.7svh,19px)}
+#lineage h2{top:14%;font-size:min(5.8svh,7vw);letter-spacing:.035em}
+#lineage p{width:8.5em;max-width:19vw;text-wrap:balance;font-size:min(4svh,2.45vw);transition:opacity .5s}
+#lineage:has(button[aria-expanded=true]+button[aria-expanded=true]) p{opacity:0}
+#families{width:min(84vw,154svh);--drop:min(60svh,44vw);--rod:clamp(10px,2.7svh,30px)}
+#families button{width:29%;padding-block:8px;margin-top:-8px}
+#families i{bottom:calc(100% - 10px);transform:perspective(600px) rotateX(21deg);border-color:#e7b471}
+#families button:before,#families button:after{left:-15%;width:130%;height:var(--rod);background:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%20600%2030%22%20preserveAspectRatio%3D%22none%22%3E%0A%3Cdefs%3E%0A%3ClinearGradient%20id%3D%22gold%22%20x2%3D%220%22%20y2%3D%221%22%3E%3Cstop%20stop-color%3D%22%23753411%22%2F%3E%3Cstop%20offset%3D%22.24%22%20stop-color%3D%22%23ffc76b%22%2F%3E%3Cstop%20offset%3D%22.36%22%20stop-color%3D%22%23fff2bc%22%2F%3E%3Cstop%20offset%3D%22.53%22%20stop-color%3D%22%23eeab50%22%2F%3E%3Cstop%20offset%3D%22.84%22%20stop-color%3D%22%23883610%22%2F%3E%3Cstop%20offset%3D%221%22%20stop-color%3D%22%23da9652%22%2F%3E%3C%2FlinearGradient%3E%0A%3CradialGradient%20id%3D%22ball%22%20cx%3D%22.32%22%20cy%3D%22.24%22%20r%3D%22.78%22%3E%3Cstop%20stop-color%3D%22%23ffefaf%22%2F%3E%3Cstop%20offset%3D%22.4%22%20stop-color%3D%22%23eca957%22%2F%3E%3Cstop%20offset%3D%22.88%22%20stop-color%3D%22%23843615%22%2F%3E%3Cstop%20offset%3D%221%22%20stop-color%3D%22%23d48944%22%2F%3E%3C%2FradialGradient%3E%0A%3Cg%20id%3D%22cap%22%3E%3Ccircle%20cx%3D%2214%22%20cy%3D%2215%22%20r%3D%2213%22%20fill%3D%22url(%23ball)%22%2F%3E%3Cpath%20fill%3D%22url(%23gold)%22%20d%3D%22M23%206h6v18h-6zM31%201h9l5%206v16l-5%206h-9zM48%203h6v24h-6zM62%203h4v24h-4z%22%2F%3E%3C%2Fg%3E%0A%3C%2Fdefs%3E%0A%3Crect%20x%3D%2217%22%20y%3D%225%22%20width%3D%22566%22%20height%3D%2220%22%20fill%3D%22url(%23gold)%22%2F%3E%3Cuse%20href%3D%22%23cap%22%2F%3E%3Cuse%20href%3D%22%23cap%22%20transform%3D%22translate(600%200)%20scale(-1%201)%22%2F%3E%3C%2Fsvg%3E") center/100% 100% no-repeat;box-shadow:none;filter:drop-shadow(0 3px 3px #170601aa);border-radius:0}
+#families button:before{margin-bottom:-.25svh}
+#families button:after{margin-top:-.25svh}
+.silk{background:repeating-linear-gradient(0deg,#ffc98b09 0 1px,transparent 1px 3px),linear-gradient(95deg,#300612,#6c1e26 19%,#48101a 52%,#692127 85%,#320710);border-inline:2px solid #ae7041}
+.inscription{outline:1px solid #ecc388;outline-offset:-5px;gap:min(.9svh,.7vw);font-size:min(3.15svh,1.88vw);color:#ffe0ab}
+.inscription strong{font-size:1.74em}
+.inscription small{font:500 .6em Cinzel;letter-spacing:.08em;margin:2% 0}
+.inscription small:first-child:before,.inscription small:last-child{content:"❧";display:block;font:2em Georgia;color:#ffc372}
+.inscription small:first-child:before{margin-bottom:1svh}
+.inscription small:last-child{font-size:1.1em;border-bottom:1px solid #d69958;width:38%}
+.inscription em{font-size:.84em;color:#edbc85}
+@media(max-aspect-ratio:1/1){
+ #families{width:84vw;--drop:min(45svh,84vw);top:27%}
+ #families button{width:43%}
+ #lineage p{top:19%;max-width:95%;width:95%;font-size:min(4.6vw,3svh)}
+ #lineage h2{top:11%}
+ .inscription{font-size:min(2.4svh,3.6vw);padding:6%}
+ .inscription strong{font-size:1.28em}
+ .inscription small{margin:1% 0}
+}
+
+body.projected #hall .dedication em{margin-inline:auto;text-wrap:balance;width:94%}
+#families .inscription strong{font:400 1.65em/1.12 Wedding;letter-spacing:0;margin:0}
+@media(max-aspect-ratio:1/1){
+ #families .inscription strong{font-size:1.28em}
+ #families{--rod:min(3.5vw,2svh)}
+ #families button{padding-block:12px;margin-top:-12px}
+ #families i{bottom:calc(100% - 14px)}
+}
+
+#opening footer.foot{display:grid;justify-items:center;bottom:5svh;gap:4px}
+#opening footer.foot:after{display:none}
+#startTour{border-radius:32px;padding:14px 30px;font-size:15px;color:#162344;background:linear-gradient(#fff4d8,#efc482);border:1px solid #fff2cb;box-shadow:0 4px 24px #07133866;letter-spacing:.09em}
+#startTour:before{content:"▶";font:12px sans-serif;margin-right:10px}
+#startTour:hover{background:#fff5d9;transform:translateY(-2px)}
+#opening footer .ghost{font:16px Georgia,serif;letter-spacing:.02em;text-shadow:0 1px 4px #071333,0 0 8px #071333}
+@media(max-height:500px){#opening footer.foot{bottom:1%;display:flex;gap:0}#startTour{font-size:13px;padding:10px 12px}#opening footer .ghost{padding:10px;font-size:14px}}
